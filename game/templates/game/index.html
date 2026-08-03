@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load game_extras %}
+{% block content %}
+<div class="wrapper">
+    <h1>🪨📄✂️ Rock · Paper · Scissors</h1>
+
+    <div class="scoreboard">
+        <div class="score-box win"><span>{{ wins }}</span>Wins</div>
+        <div class="score-box draw"><span>{{ draws }}</span>Draws</div>
+        <div class="score-box lose"><span>{{ losses }}</span>Losses</div>
+    </div>
+
+    {% if result %}
+        <div class="result-panel result-{{ result }}">
+            <div class="battle">
+                <div class="pick">
+                    <div class="big">{{ emoji|get_item:user_choice }}</div>
+                    <p>You: {{ user_choice|capfirst }}</p>
+                </div>
+                <div class="vs">VS</div>
+                <div class="pick">
+                    <div class="big">{{ emoji|get_item:computer_choice }}</div>
+                    <p>Computer: {{ computer_choice|capfirst }}</p>
+                </div>
+            </div>
+            <h2>
+                {% if result == "win" %}
+                    🎉 You win!
+                {% elif result == "lose" %}
+                    😢 You lose!
+                {% else %}
+                    🤝 It's a draw!
+                {% endif %}
+            </h2>
+        </div>
+    {% else %}
+        <p class="hint">Pick your move to start playing!</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'game-play' %}" class="choices">
+        {% csrf_token %}
+        {% for choice in choices %}
+            <button type="submit" name="choice" value="{{ choice }}" class="choice-btn">
+                {{ emoji|get_item:choice }}
+                <span>{{ choice|capfirst }}</span>
+            </button>
+        {% endfor %}
+    </form>
+
+    {% if history %}
+        <div class="history">
+            <h3>Recent Rounds</h3>
+            <ul>
+                {% for round in history %}
+                    <li class="round-{{ round.result }}">
+                        {{ emoji|get_item:round.user }} vs {{ emoji|get_item:round.computer }}
+                        — {{ round.result|capfirst }}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'game-reset' %}" class="reset-link">🔄 Reset Score</a>
+</div>
+{% endblock %}

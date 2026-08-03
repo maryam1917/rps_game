@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 10px;
+}
+
+.wrapper {
+    background: #fff;
+    max-width: 520px;
+    width: 100%;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+h1 { color: #333; font-size: 1.5rem; margin-bottom: 20px; }
+
+.scoreboard { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+.score-box { flex: 1; padding: 14px 0; border-radius: 12px; font-weight: 600; color: white; }
+.score-box span { display: block; font-size: 1.6rem; }
+.score-box.win { background: #2ecc71; }
+.score-box.draw { background: #f1c40f; }
+.score-box.lose { background: #e74c3c; }
+
+.hint { color: #888; margin-bottom: 20px; }
+
+.result-panel { border-radius: 14px; padding: 18px; margin-bottom: 20px; }
+.result-win { background: #eafaf1; }
+.result-lose { background: #fdecea; }
+.result-draw { background: #fef9e7; }
+
+.battle { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.pick .big { font-size: 3rem; }
+.pick p { font-size: .85rem; color: #555; margin-top: 4px; }
+.vs { font-weight: bold; color: #999; }
+
+.result-panel h2 { margin-top: 14px; font-size: 1.3rem; }
+
+.choices { display: flex; justify-content: center; gap: 14px; margin: 24px 0; }
+.choice-btn {
+    background: #f4f4f8;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.choice-btn span { font-size: .8rem; color: #555; font-weight: 600; }
+.choice-btn:hover { border-color: #764ba2; transform: translateY(-4px); }
+
+.history { text-align: left; margin-top: 10px; }
+.history h3 { color: #333; margin-bottom: 8px; font-size: 1rem; }
+.history ul { list-style: none; }
+.history li { padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; font-size: .9rem; }
+.round-win { background: #eafaf1; }
+.round-lose { background: #fdecea; }
+.round-draw { background: #fef9e7; }
+
+.reset-link { display: inline-block; margin-top: 20px; color: #764ba2; text-decoration: none; font-weight: 600; }
+.reset-link:hover { text-decoration: underline; }
